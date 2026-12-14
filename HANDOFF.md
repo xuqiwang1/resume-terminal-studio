@@ -17,7 +17,7 @@ Updated: 2026-11-15
 - Unified `sectionHeadStyle` (`line`, `bar`, `pill`, `minimal`) across all 5 templates and fixed left-edge alignment for `.head-style-pill` and `.layout-block` skill rows.
 - Modern template added: elegant modern blue-toned palette, centered header with avatar drag support, accent line section dividers, and bold lead-in structured details.
 - Executive template added: 3-column skills grid, deep navy executive styling, modular section layouts, and dynamic section ordering.
-- Replaced the retired Editorial template with Modern and Executive templates, maintaining full suite test coverage across all 4 templates.
+- Replaced the retired Editorial template with Modern and Executive templates. Ponnd joined the same suite later; the registry now has 5 templates.
 - Left style panel upgraded with section reordering, link style controls (default blue / inherit / underline toggle), custom accent color picker, and fine-grained density adjustments.
 - RichText engine expanded to support lead-in bolding and dynamic link styling.
 - High-res app icons updated with improved visual fidelity across macOS bundle targets.
@@ -32,7 +32,7 @@ Updated: 2026-11-15
 
 ## Verification Baseline
 
-- Run `npm test` for comprehensive source-level verification (bridge, styles, components, and all 4 templates).
+- Run `npm test` for comprehensive source-level verification (bridge, styles, components, and all 5 templates).
 - Run `npm run build` after React/CSS/template/export changes.
 - Run `npm run install:desktop` only when the installed macOS app needs to be refreshed for the user.
 

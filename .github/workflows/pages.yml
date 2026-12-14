@@ -1,0 +1,61 @@
+# Publishes site-dist with GitHub Pages.
+# This file does not enable Pages and does not run on pull requests.
+# After merge, Settings → Pages → Build and deployment → Source must be
+# "GitHub Actions". Until that is set, the deploy job fails.
+#
+# The user site xuqiwang1.github.io sets the custom domain xuqiwang.me, and
+# GitHub applies that domain to project sites. The public URL is therefore
+# https://xuqiwang.me/resume-terminal-studio/
+# https://xuqiwang1.github.io/resume-terminal-studio/ redirects there.
+# xuqiwang.me is currently served by Vercel, and that path returns 404, so
+# enabling Pages in this repo is not enough for the page to be reachable.
+
+name: Deploy product site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Build site
+        run: node site/scripts/build.mjs
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site-dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
