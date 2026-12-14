@@ -1,13 +1,78 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="zh-CN" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Studio | 本地 A4 简历编辑器，AI 修改需确认</title>
     <meta
       name="description"
-      content="Resume Studio is a local-first Electron resume workbench with MCP agents, material ingestion, reviewed patches, history, and PDF export."
+      content="面向求职者与技术人员的本地 A4 简历编辑器。简历与素材不上传云端，终端 AI 的修改必须确认后才写入。macOS 桌面应用，5 套模板，可导出 PDF。"
     />
-    <title>Resume Studio | Local-first AI resume workbench</title>
+    <link rel="canonical" href="https://xuqiwang.me/resume-terminal-studio/" />
+    <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt" />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Resume Studio" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="Resume Studio | 本地 A4 简历编辑器，AI 修改需确认" />
+    <meta
+      property="og:description"
+      content="本地优先的 macOS A4 简历编辑器。简历不上传云端。AI 修改必须确认后才写入。5 套模板，PDF 导出。"
+    />
+    <meta property="og:url" content="https://xuqiwang.me/resume-terminal-studio/" />
+    <meta
+      property="og:image"
+      content="https://xuqiwang.me/resume-terminal-studio/assets/demo-patch-flow-poster.png"
+    />
+    <meta property="og:image:width" content="2880" />
+    <meta property="og:image:height" content="1800" />
+    <meta property="og:image:alt" content="Resume Studio 桌面工作台：A4 简历预览、待确认修改与 PDF 导出" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Resume Studio | 本地 A4 简历编辑器，AI 修改需确认" />
+    <meta
+      name="twitter:description"
+      content="本地 A4 简历编辑器。简历不上传云端，AI 修改必须确认后才写入。"
+    />
+    <meta
+      name="twitter:image"
+      content="https://xuqiwang.me/resume-terminal-studio/assets/demo-patch-flow-poster.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Resume Studio",
+        "softwareVersion": "0.2.0",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "macOS",
+        "inLanguage": ["zh-CN", "en"],
+        "isAccessibleForFree": true,
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://xuqiwang.me/resume-terminal-studio/",
+        "codeRepository": "https://github.com/xuqiwang1/resume-terminal-studio",
+        "description": "Resume Studio is a local A4 resume editor for job seekers and technical users, with no cloud upload. AI edits require confirmation before they are written. It has five templates and exports PDF on macOS.",
+        "featureList": [
+          "Local A4 resume preview and editing",
+          "No cloud upload; resume, materials, and history stay on the computer",
+          "AI edits require confirmation before writing",
+          "Five templates: Ponnd, Professional, Classic, Modern, and Executive",
+          "PDF export",
+          "Local MCP server for Codex, Claude Code, and Antigravity CLI",
+          "Up to 40 automatic checkpoints before accepted AI edits"
+        ],
+        "author": {
+          "@type": "Person",
+          "name": "Xu Qiwang"
+        },
+        "screenshot": {
+          "@type": "ImageObject",
+          "url": "https://xuqiwang.me/resume-terminal-studio/assets/demo-patch-flow-poster.png",
+          "width": 2880,
+          "height": 1800
+        }
+      }
+    </script>
     <script>
       (() => {
         const theme = localStorage.getItem("resume-site-theme") || "light";
@@ -24,7 +89,7 @@
         <span class="brand-mark">RS</span>
         <span>Resume Studio</span>
       </a>
-      <nav class="nav-links" aria-label="Main navigation">
+      <nav class="nav-links" lang="en" aria-label="Main navigation">
         <a href="#system">System</a>
         <a href="#workflow">Workflow</a>
         <a href="#build">Build</a>
@@ -45,15 +110,16 @@
 
     <main id="top">
       <section class="hero">
-        <div class="hero-copy reveal">
-          <p class="eyebrow">Local-first resume workbench</p>
+        <div class="hero-copy reveal" lang="en">
+          <p class="eyebrow">Local A4 resume editor</p>
           <h1>
             <span>AI agents can write.</span>
             <span>You approve the patch.</span>
           </h1>
           <p class="lede">
-            Resume Studio is an Electron + React desktop app that turns terminal AI agents into controlled resume
-            collaborators: they read local materials, submit reviewed edits through MCP, and only write after you accept.
+            Resume Studio is a local A4 resume editor for job seekers and technical users. This Electron + React app
+            keeps the resume on your Mac: no cloud upload. Codex, Claude Code, and Antigravity can draft through MCP,
+            and AI edits require confirmation before they are written.
           </p>
           <div class="hero-actions" aria-label="Primary actions">
             <a class="button primary" href="#workflow">See the flow <span>↓</span></a>
@@ -61,7 +127,7 @@
           </div>
         </div>
 
-        <figure class="demo-reel reveal delay-1" aria-label="Resume Studio product demo video">
+        <figure class="demo-reel reveal delay-1" lang="en" aria-label="Resume Studio product demo video">
           <div class="demo-reel-shell">
             <video
               class="demo-video"
@@ -87,7 +153,7 @@
         <p class="eyebrow">Why this exists</p>
         <h2>普通 AI 简历工具追求“一键生成”。Resume Studio 解决的是“AI 参与写作时，谁拥有最后写入权”。</h2>
         <p>
-          简历包含真实经历、敏感材料和高风险表述。这个项目把 AI 能力放进一个可见、可审、可回退的本地工作台，而不是让模型在黑箱里直接覆盖个人简历。
+          它面向想自己改一页 A4 简历的求职者和技术人员。简历、素材和历史都留在本机，不上传云端。AI 可以起草，但修改必须在桌面应用里确认后才写入，而不是在黑箱里直接覆盖个人简历。
         </p>
       </section>
 
@@ -99,27 +165,29 @@
         <div class="module-grid" aria-label="Built modules">
           <article class="module-card big reveal">
             <span>01</span>
-            <h3>Electron desktop app</h3>
+            <h3 lang="en">Electron desktop app</h3>
             <p>真实桌面入口，管理本地工作区、桥接运行时、A4 预览、样式面板、历史和 PDF 导出。</p>
           </article>
           <article class="module-card reveal delay-1">
             <span>02</span>
-            <h3>React resume editor</h3>
-            <p>结构化简历数据、模板样式、字段选择、内联样式和打印视图分离。</p>
+            <h3 lang="en">React resume editor</h3>
+            <p>
+              5 套 A4 模板：Ponnd 瑞士极简、Professional 求职极简、Classic 经典单栏、Modern 现代风尚、Executive 商务精英。字段选择、内联样式和打印视图分开处理。
+            </p>
           </article>
           <article class="module-card reveal delay-2">
             <span>03</span>
-            <h3>Local bridge</h3>
+            <h3 lang="en">Local bridge</h3>
             <p>本地 API 负责保存、打开、历史归档、运行状态、导出和安全工作区边界。</p>
           </article>
           <article class="module-card reveal delay-3">
             <span>04</span>
-            <h3>MCP server</h3>
+            <h3 lang="en">MCP server</h3>
             <p>让 Codex、Claude Code、Antigravity CLI 用标准工具读取简历并提交 patch。</p>
           </article>
           <article class="module-card reveal delay-4">
             <span>05</span>
-            <h3>Material ingestion</h3>
+            <h3 lang="en">Material ingestion</h3>
             <p>把 markdown、文本版 PDF、xlsx 表格抽成可读材料，agent 基于事实而不是空提示词写作。</p>
           </article>
         </div>
@@ -161,16 +229,16 @@
 
       <section class="comparison">
         <div class="compare-card reveal">
-          <p class="eyebrow">Different from AI resume builders</p>
+          <p class="eyebrow" lang="en">Different from cloud resume tools</p>
           <div class="compare-grid">
             <div>
               <h2>不是一键生成器。</h2>
               <p>一键生成工具把结果当成终点；Resume Studio 把协作过程当成产品。</p>
             </div>
             <ul>
-              <li><b>普通工具：</b>上传简历 → AI 改写 → 直接接受结果。</li>
-              <li><b>Resume Studio：</b>本地材料 → agent 提案 → diff 审核 → 人工确认 → PDF。</li>
-              <li><b>核心差异：</b>AI 可以大胆写，但写入权始终在用户手里。</li>
+              <li><b>云端简历工具：</b>先把简历上传到网站，在线 AI 改完就给出结果。</li>
+              <li><b>Resume Studio：</b>本地材料不上传云端。agent 提案，diff 审核，人工确认后才写入，再导出 PDF。</li>
+              <li><b>核心差异：</b>这是本地 A4 简历编辑器。AI 可以起草，但修改必须确认后才写入。</li>
             </ul>
           </div>
         </div>
@@ -183,15 +251,15 @@
         </div>
         <div class="build-grid">
           <article class="build-card reveal">
-            <h3>Pending patch as trust primitive</h3>
+            <h3 lang="en">Pending patch as trust primitive</h3>
             <p>正文类改写走 `propose_edit` 或 `propose_batch_edit`，先暂存，展示 diff，确认后才写入 active resume。</p>
           </article>
           <article class="build-card reveal delay-1">
-            <h3>Workspace privacy boundary</h3>
+            <h3 lang="en">Workspace privacy boundary</h3>
             <p>真实简历、materials、history、运行日志默认在本机，并被 GitHub 上传边界排除。</p>
           </article>
           <article class="build-card reveal delay-2">
-            <h3>Desktop and web separated</h3>
+            <h3 lang="en">Desktop and web separated</h3>
             <p>APP 只做工具本体；官网只做项目介绍，避免把 marketing 页面塞进工作台。</p>
           </article>
         </div>
@@ -215,7 +283,8 @@
 
       <section class="cta" id="download">
         <p class="eyebrow">Open source setup</p>
-        <h2>Run the desktop app, connect an agent, and keep every write reviewable.</h2>
+        <h2 lang="en">Run the desktop app, connect an agent, and keep every write reviewable.</h2>
+        <p class="lede">在本机安装桌面应用，接上终端智能体。简历不上传云端，每一处 AI 修改都要你确认后才写入。</p>
         <div class="command-card" aria-label="Install commands">
           <code>npm install</code>
           <code>npm run dev:desktop</code>
@@ -226,7 +295,11 @@
 
     <footer class="footer">
       <span>Resume Studio</span>
-      <span>Electron · React · Local bridge · MCP · Reviewed patches</span>
+      <span lang="en">Local A4 resume editor · 5 templates · macOS</span>
+      <span class="footer-links">
+        <a href="https://github.com/xuqiwang1/resume-terminal-studio">GitHub</a>
+        <a href="llms.txt">llms.txt</a>
+      </span>
     </footer>
 
     <script>
